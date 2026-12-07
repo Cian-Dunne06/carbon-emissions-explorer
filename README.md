@@ -35,8 +35,7 @@ python analyse_data.py    # creates the SVG charts and prints the mean and media
 ```
 
 ## Data
-
-[Carbon (CO2) Emissions](https://www.kaggle.com/datasets/ravindrasinghrana/carbon-co2-emissions) by ravindrasinghrana on Kaggle.
+[Carbon (CO2) Emissions](https://www.kaggle.com/datasets/ravindrasinghrana/carbon-co2-emissions) by ravindrasinghrana on Kaggle (CC0: Public Domain).
 
 ## Changes since submission
 
