@@ -2,18 +2,10 @@ import pandas as pd
 
 data = pd.read_csv("Carbon_(CO2)_Emissions_by_Country.csv")
 
-#Organise Data By Date
-data = data.sort_values("Date", ascending=False)
+#Keep only data from 2019 onwards
+data["Date"] = pd.to_datetime(data["Date"], dayfirst=True)
+data = data[data["Date"].dt.year >= 2019]
 
-#Delete Data From Before "2017"
-n = 5106
-data.drop(data.tail(n).index,
-                 inplace = True)
-
-#Delete All Data From Before "2019"
-l = 380
-data.drop(data.tail(l).index,
-                 inplace = True)
 #Delete empty cells
 data = data.dropna()
 
@@ -22,7 +14,6 @@ data = data.sort_values("Kilotons of Co2", ascending=False)
 
 #Delete "Metric Tons Per Capita" Column
 del data['Metric Tons Per Capita']
-
 
 
 data.to_csv("data.csv")
