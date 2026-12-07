@@ -21,7 +21,7 @@ bar_chart.render_to_file("Barchart.svg")
 #----------------------------------------------------------------------
 #Create and name piechart
 pie_chart = pygal.Pie()
-pie_chart.title = 'Pie chart'
+pie_chart.title = 'Share of CO2 Emissions (All Countries)'
 
 #Add values to chart
 chart = dict(zip(data['Country'], data['Kilotons of Co2']))
@@ -33,7 +33,7 @@ pie_chart.render_to_file("Piechart.svg")
 #----------------------------------------------------------------------
 #Create piechart for top 10
 pie_top10 = pygal.Pie()
-pie_top10.title = "Top 10 Pie Chart"
+pie_top10.title = "Share of CO2 Emissions (Top 10)"
 
 pie = dict(zip(top10['Country'], top10['Kilotons of Co2']))
 for country, co2 in pie.items():
@@ -42,16 +42,17 @@ for country, co2 in pie.items():
 pie_top10.render_to_file("Top 10 Pie Chart.svg")
 #----------------------------------------------------------------------
 #Turning Kilotons of Co2 column into a list
-means = data["Kilotons of Co2"].tolist()
+emissions = data["Kilotons of Co2"].tolist()
 #----------------------------------------------------------------------
 #Finding mean and median of data
-def find_mean(means):
-    s = sum(means)
-    l = len(means)
+def find_mean(values):
+    s = sum(values)
+    l = len(values)
     mean = s / l
     return mean
-mean_kilotons = find_mean(means)
-print("The average Kilotons of Co2 is: ", mean_kilotons)
+mean_kilotons = find_mean(emissions)
+
+print(f"The average Kilotons of Co2 is: {mean_kilotons:,.2f}")
 
 median_kilotons = data['Kilotons of Co2'].median()
-print("The median kilotons is: ", median_kilotons)
+print(f"The median kilotons is: {median_kilotons:,.2f}")
