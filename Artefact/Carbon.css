@@ -1,0 +1,52 @@
+body {
+  background-color: #cec9c8  ;
+}
+
+h1 {
+  color: black;
+  text-align: center;
+  text-decoration: underline;
+}
+
+p {
+  text-align: left;
+  font-family: verdana;
+  font-size: 15px;
+}
+
+#navBar {
+	list-style-type: none;
+	padding: 0;
+    margin: 0;
+    display: flex;
+    background-color: #ff964e ; 
+	justify-content: center ;
+}
+#navBar li {
+  margin: 0 15px; 
+  border-right: 2px solid gray ;
+  flex: 1;
+}
+#navBar li a {
+  text-decoration: none;
+  text-align: center;
+  color: gray; 
+  font-size: 20px; 
+  padding: 10px 20px; 
+  display: block; 
+}
+#navBar li a:hover {
+  background-color:orange; 
+  border-radius: 5px; 
+}
+
+#navBar li:last-child{
+	border-right:none;
+}
+
+#Chart {
+	border: 5px solid #ff964e;
+	display: flex;
+	background-color: #cec9c8 ;
+	gap: 100px;
+}

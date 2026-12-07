@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="Form.css">
+<title> Form </title>
+</head>
+<body>
+<h1> Form </h1>
+
+<ul id= "navBar">
+  <li><a href="Home.html">Home</a></li>
+  <li><a href="Carbon.html">Carbon Emissions</a></li>
+  <li><a href="Recommendations.html">Recommendations</a></li>
+  <li><a href="Form.html">Form</a></li>
+ </ul>
+ 
+ <br>
+ 
+ <form id="myForm">
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name" pattern="[A-Za-z '.]+" required><br><br>
+
+    <label for="age">Age :</label><br>
+    <input type="number" id="age" name="age" min="1" max="100" required><br><br>
+
+    <label for="date">Date of Birth:</label><br>
+    <input type="date" id="date" name="date" required><br><br>
+    
+    <label for="Country">What Country are you from:</label><br>
+    <input type="text" id="country" name="country" pattern="[A-Za-z ]+" required><br><br>
+    
+    <label>Did you enjoy using the website?</label><br>
+    <input type="radio" id="enjoyYes" name="enjoy" value="yes" required>
+    <label for="enjoyYes">Yes</label><br>
+
+    <input type="radio" id="enjoyNo" name="enjoy" value="no" required>
+    <label for="enjoyNo">No</label><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<br>
+
+<table border="1" id="dataTable">
+    <thead>
+    <tr>
+    <th>Name</th>
+	<th>Age</th>
+    <th>Date</th>
+    <th>Country</th>
+    <th>Enjoy Website</th>
+    </tr>
+    </thead>
+<tbody>
+</tbody>
+</table>
+
+<p id="error-message" style="color: red; display: none;"></p>
+
+<script>
+document.getElementById('myForm').addEventListener('submit', function(event) {
+    event.preventDefault(); 
+    document.getElementById('error-message').style.display = 'none';
+    let errorMessage = '';
+    const name = document.getElementById('name').value;
+    const age = document.getElementById('age').value;
+    const date = document.getElementById('date').value;
+    const country = document.getElementById('country').value;
+    const enjoy = document.querySelector('input[name="enjoy"]:checked');
+    const enjoyValue = enjoy ? enjoy.value : 'No';
+    if (!name.match(/^[A-Za-z '.]+$/)) {
+        errorMessage += 'Name can only contain letters, spaces, and apostrophes. \n';
+    }
+    if (age < 1 || age > 100) {
+        errorMessage += 'Age must be between 1 and 100. \n';
+    }
+    if (!date) {
+        errorMessage += 'Date of Birth is required. \n';
+    }
+    if (!country.match(/^[A-Za-z ]+$/)) {
+        errorMessage += 'Country can only contain letters and spaces. \n';
+    }
+    if (!enjoy) {
+        errorMessage += 'Please select whether you enjoyed the website. \n';
+    }
+    if (errorMessage) {
+        document.getElementById('error-message').textContent = errorMessage;
+        document.getElementById('error-message').style.display = 'block';
+    } else {
+        const table = document.getElementById('dataTable').getElementsByTagName('tbody')[0];
+        const newRow = table.insertRow();
+        const cell1 = newRow.insertCell(0);
+        const cell2 = newRow.insertCell(1);
+        const cell3 = newRow.insertCell(2);
+        const cell4 = newRow.insertCell(3);
+        const cell5 = newRow.insertCell(4);
+        cell1.textContent = name;
+        cell2.textContent = age;
+        cell3.textContent = date;
+        cell4.textContent = country;
+        cell5.textContent = enjoyValue;
+        document.getElementById('myForm').reset();
+    }
+});
+</script>
+
+
+</body>
+</html>

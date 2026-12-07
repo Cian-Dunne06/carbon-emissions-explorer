@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="Create.css">
+<title> Create </title>
+</head>
+
+<body>
+
+<h1> Create </h1>
+
+<ul id= "navBar">
+  <li><a href="MeetBrief.html"> Meeting the Brief</a></li>
+  <li><a href="Investigation.html">Investigation</a></li>
+  <li><a href="Design.html">Design</a></li>
+  <li><a href="Create.html">Create</a></li>
+  <li><a href="Evaluation.html">Evaluation</a></li>
+  <li><a href="References.html">References</a></li>
+  <li><a href="WordCount.html"> Word Count</a></li>
+</ul>
+<br>
+<br>
+
+<hr>
+<h2> Project Log </h2>
+<table id="Log">
+<tr id="tableHeader">
+<th> Week </th>
+<th> Progress </th>
+</tr>
+<tr>
+<th> Week 1+2 </th>
+<th>
+<ul>
+<li> Read and got familiar with brief. </li>
+<li>Investigated several topics and weighed up each idea.  </li>
+<li>Decided on best option and found dataset that suits. </li>
+<li>Downloaded dataset and typed up investigation stage aspect of report. </li>
+</ul>
+</th>
+</tr>
+
+<tr>
+<th> Week 3 </th>
+<th>
+<ul>
+<li>Designed website and planned out functionality of it. </li>
+<li>Typed up planning stage and created flowchart and wireframe of website.</li>
+</ul>
+</th>
+</tr>
+
+<tr>
+<th> Week 4 </th>
+<th>
+<ul>
+<li>Cleaned the data.  </li>
+<li>Dropped empty cells and removed data from before 2019 to make it easier to work with. </li>
+<li>Originally struggled with how to remove old data but eventually settled on ordering it by data and dropped the number of cells from before 2019 on the tail. </li>
+<li>Began creating report website.</li>
+</ul>
+</th>
+</tr>
+
+<tr>
+<th> Week 5 </th>
+<th>
+<ul>
+<li>Analysed cleaned data and created several visualisations using plotly. Completing Advanced Requirement 1. </li>
+<li>Problems surrounding the graphs stemmed from the high volume of data. Eventually opted to create graphs for sections of the data. (e.g. the top 10) </li>
+</ul>
+</th>
+</tr>
+
+<tr>
+<th> Week 6 </th>
+<th>
+<ul>
+<li>Began work on main website, created a base for all pages including nav bar and headers. </li>
+<li>Embedded graphs into main website. </li>
+<li>Worked on code for form, verifying and displaying inputted data. Completing Advanced Requirement 2. </li>
+</ul>
+</th>
+</tr>
+
+<tr>
+<th> Week 7 </th>
+<th>
+<ul>
+<li>Typed up create and evaluation part of report. </li>
+<li>Finished report website. </li>
+<li>Completed Advanced Requirement 3 by making recommendation page on main website. </li>
+</ul>
+</th>
+</tr>
+
+<tr>
+<th> Week 8 </th>
+<th>
+<ul>
+<li>Final touches on styling both websites. </li>
+<li>Completed meeting the brief video </li>
+</ul>
+</th>
+</tr>
+</table>
+
+<hr>
+<h2> Testing </h2>
+<h3> Functional Testing </h3>
+<p> During this project I primarily used Unit Testing, this involved going through individual sections of code to test results and ensure they work properly. </p>
+<p> This was crucial when testing areas such as: </p>
+<div>
+<ul> 
+<li> The form </li>
+<li> The graphs </li>
+<li> Statistics in Python </li>
+</ul>
+</div>
+<p> Here is a testing table outlining how I tested each of these aspects of the code: </p>
+<table>
+<thead>
+<tr>
+	<th>Test Scenario</th>
+    <th>Expected Result</th>
+    <th>Actual Result</th>
+    <th>Pass/Fail</th>
+	<th> Cause(if fail) </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+	<th> The Form </th>
+	<th> Data being validated and put into a table </th>
+	<th> Invalid data was still being displayed </th>
+	<th> Fail </th>
+	<th> Incorrect Javascript </th>
+</tr>
+
+<tr>
+	<th>Pygal Graphs</th> 
+	<th> Graphs displayed with interactivity </th>
+	<th> A messy graph with very unclear data displayed </th>
+	<th> Fail </th>
+	<th> Dataset too big </th>
+</tr>
+
+<tr> 
+	<th> Statisics </th>
+	<th> Display mean and median of data </th>
+	<th> Displayed mean and median of data </th>
+	<th> Pass </th>
+	<th> N/a </th>
+</tr>
+
+</table>
+<br>
+<h3> Non-Functional Testing </h3>
+<div>
+<p> For Non-Functional testing I primarily did Usability Testing, this was to ensure the webpage was user friendly and offered a good experience </p>
+<p> To do this I tested areas such as the navigation bar to ensure it was easy to understand and displayed in a pleasing way. I played around with CSS to do this.</p>
+<p> Similarily I utilised divs to seperate areas of the website making it easier to read. In the same way as before I used CSS to do this </p>
+</div>
+
+
+<hr>
+<h2> Problems </h2>
+<p> Throughout this project I encounter plenty of problems that had to be solved through both research and trial and error. A massive problem at the start for me was the fact that the dataset I had chosen was too big. This made sorting and analysing the data very difficult, it also made displaying it near impossible. To resolve this I had to:</p>
+<div>
+<ol>
+<li> Sort the data by year </li>
+<li> Count the amount of rows after 2017</li>
+<li> Assign this number a variable </li>
+<li> Drop this amount off the tail of the code </li>
+<li> Save the new data to a separate csv file</li>
+</ol>
+</div>
+<p> This is the code I used to do this:</p>
+<img src="clean17.png" alt="Cleaned data" height="200" width="400">
+<br>
+<p> Although after this I realised the data was still to big which forced me to repeat the steps with 2019 instead.</p>
+<p> This is the code for that:</p>
+<img src="clean19.png" alt="Cleaned data" height="200" width="400">
+<hr>
+
+<h2> Analytics Algorithm </h2>
+<p> When analysing the data using Python I created a function that found the mean of the "Kilotons of Co2" column. This is the code for that function: </p>
+<img src="meanFunction.png" alt="Mean Code" height="300" width="600">
+<p> This code creates a value for the sum of all values in the column and a separate value for the amount of values(len) in the column. It then divides the sum by the length and returns the result(the mean).</p>
+<br>
+<p> This is also some pseudocode and a flowchart describing the function of this algorithm:</p>
+<div id="mean">
+<img src="meanFlowchart.png" alt="Flowchart Mean">
+<img src="Pseudocode.png" alt="Pseudocode">
+</div>
+</body>
